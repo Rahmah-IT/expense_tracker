@@ -1,22 +1,49 @@
-# Expense Tracker
+# Expense Tracker - Project 3
 
-A console-based Python application to add, view, filter, and export expenses.
+A Python console application for managing expenses
+using JSON files and a MySQL database.
 
 ## Features
-- Add expenses (amount, category, date, description)
-- View all expenses with a total
-- Filter by category and/or date range
-- Save and load expenses in JSON format
-- Export expenses to CSV (opens in Microsoft Excel)
+
+- Add expenses.
+- Save expenses to JSON, MySQL, or both.
+- View expenses from files or database.
+- Filter expenses by category and date.
+- Calculate total expenses.
+- Export expenses to CSV.
+
+## Technologies
+
+- Python
+- MySQL
+- MAMP
+- Pipenv
+- PyYAML
 
 ## Project Structure
-- `src/main.py`: starts the application
-- `src/cli.py`: `CLIUserInterface` class (menu and user input)
-- `src/models.py`: `Expense` class
-- `src/expense_manager.py`: `ExpenseManager` class (add, list, filter, total)
-- `src/storage.py`: `Storage` class (JSON save/load and CSV export)
+
+- src/main.py: Starts the application.
+- src/cli.py: User interface.
+- src/models.py: Expense model.
+- src/expense_manager.py: Expense management.
+- src/storage.py: JSON and CSV storage.
+- src/database.py: MySQL connection and queries.
+- config.yaml: Local database configuration.
 
 ## How to Run
-From the project root:
 
-    python -m src.main
+1. Start MySQL using MAMP.
+2. Create the expense_tracker database and tables.
+3. Configure the local config.yaml file.
+4. Install dependencies:
+
+   python -m pipenv install
+
+5. Run the application:
+
+   python -m pipenv run python -m src.main
+
+## Security
+
+The config.yaml file is excluded from GitHub
+using .gitignore to protect database credentials.

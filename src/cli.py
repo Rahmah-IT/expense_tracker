@@ -34,8 +34,31 @@ class CLIUserInterface:
             print("Invalid date format. Use YYYY-MM-DD.")
             return
         description = input("Description (optional): ")
-        self.manager.add_expense(amount, category, date, description)
-        self.storage.save(self.manager.get_all())
+        print("1. Save to File")
+        print("2. Save to Database")
+        print("3. Save to Both")
+
+        choice = input("Choose storage option (1-3): ")
+
+        options = {
+            "1": "file",
+            "2": "database",
+            "3": "both"
+        }
+
+        if choice not in options:
+            print("Invalid option.")
+            return
+
+        save_to = options[choice]
+
+        self.manager.add_expense(
+            amount, category, date, description, save_to
+        )
+
+        if save_to in ("file", "both"):
+            self.storage.save(self.manager.get_all())
+
         print("Expense added successfully!")
 
     def show_expenses(self, expenses):
@@ -47,16 +70,43 @@ class CLIUserInterface:
         print(f"Total: {self.manager.total(expenses):.2f}")
 
     def filter_expenses(self):
+        print("1. Filter from File")
+        print("2. Filter from Database")
+        choice = input("Choose data source (1-2): ")
+
+        if choice == "1":
+            source = "file"
+        elif choice == "2":
+            source = "database"
+        else:
+            print("Invalid option.")
+            return
+
         category = input("Category (leave empty to skip): ")
-        start = input("Start date YYYY-MM-DD (leave empty to skip): ")
-        end = input("End date YYYY-MM-DD (leave empty to skip): ")
+        start = input("Start date YYYY-MM-DD: ")
+        end = input("End date YYYY-MM-DD: ")
+
         results = self.manager.filter_expenses(
-            category or None, start or None, end or None
+            category or None, start or None,
+            end or None, source
         )
         self.show_expenses(results)
 
     def export_csv(self):
-        self.storage.export_csv(self.manager.get_all())
+        print("1. Export from File")
+        print("2. Export from Database")
+
+        choice = input("Choose data source (1-2): ")
+
+        if choice == "1":
+            expenses = self.manager.get_all()
+        elif choice == "2":
+            expenses = self.manager.get_database_expenses()
+        else:
+            print("Invalid option.")
+            return
+
+        self.storage.export_csv(expenses)
         print("Exported to expenses.csv")
 
     def run(self):
@@ -66,7 +116,7 @@ class CLIUserInterface:
             if choice == "1":
                 self.add_expense()
             elif choice == "2":
-                self.show_expenses(self.manager.get_all())
+                self.view_expenses()
             elif choice == "3":
                 self.filter_expenses()
             elif choice == "4":
@@ -76,3 +126,20 @@ class CLIUserInterface:
                 break
             else:
                 print("Invalid option, please try again.")
+
+    def view_expenses(self):
+        print("1. View from File")
+        print("2. View from Database")
+
+        choice = input("Choose data source (1-2): ")
+
+        if choice == "1":
+            self.show_expenses(self.manager.get_all())
+
+        elif choice == "2":
+            self.show_expenses(
+                self.manager.get_database_expenses()
+            )
+
+        else:
+            print("Invalid option.")
