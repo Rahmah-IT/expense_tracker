@@ -32,18 +32,29 @@ using JSON files and a MySQL database.
 
 ## How to Run
 
-1. Start MySQL using MAMP.
-2. Create the expense_tracker database and tables.
-3. Configure the local config.yaml file.
-4. Install dependencies:
+1. Start MySQL Server.
+2. Make sure MySQL and Bash are available.
+3. Initialize a new database:
+
+   bash database/initialize_database.sh
+
+4. Copy config_sample.yaml to config.yaml.
+5. Configure your database credentials.
+6. Install dependencies:
 
    python -m pipenv install
 
-5. Run the application:
+7. Run the application:
 
    python -m pipenv run python -m src.main
 
 ## Security
 
-The config.yaml file is excluded from GitHub
-using .gitignore to protect database credentials.
+- Use a strong database password.
+- Replace CHANGE_ME locally before initialization.
+- Never commit real database passwords.
+- The config.yaml file and database logs are excluded using .gitignore.
+
+## Note
+
+Run the initialization script only once on a new database to avoid duplicate test data.
