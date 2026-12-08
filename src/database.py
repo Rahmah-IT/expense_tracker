@@ -7,7 +7,7 @@ import yaml
 class Database:
 
     def __init__(self):
-        config_path = Path(__file__).resolve().parent.parent / "config.yaml"
+        config_path = Path(__file__).resolve().parent.parent / "config" / "config.yaml"
 
         with open(config_path, "r") as file:
             self.config = yaml.safe_load(file)["database"]

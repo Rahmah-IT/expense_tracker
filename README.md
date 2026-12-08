@@ -28,33 +28,38 @@ using JSON files and a MySQL database.
 - src/expense_manager.py: Expense management.
 - src/storage.py: JSON and CSV storage.
 - src/database.py: MySQL connection and queries.
-- config.yaml: Local database configuration.
+- config/config.yaml: Local database configuration.
+## How to Run
 
 ## How to Run
 
 1. Start MySQL Server.
 2. Make sure MySQL and Bash are available.
-3. Initialize a new database:
+3. Back up existing data before initialization.
+4. Initialize the database:
 
    bash database/initialize_database.sh
 
-4. Copy config_sample.yaml to config.yaml.
-5. Configure your database credentials.
-6. Install dependencies:
+5. Enter yes to confirm the database reset.
+6. Enter the MySQL root password when requested.
+7. Copy config/config_sample.yaml to config/config.yaml.
+8. Set the username to expense_tracker_user.
+9. Copy the generated password into config/config.yaml using quotes.
+10. Install dependencies:
 
-   python -m pipenv install
+    python -m pipenv install
 
-7. Run the application:
+11. Run the application:
 
-   python -m pipenv run python -m src.main
-
+    python -m pipenv run python -m src.main
 ## Security
-
-- Use a strong database password.
-- Replace CHANGE_ME locally before initialization.
+- MySQL generates a random password for the database user.
+- Use expense_tracker_user instead of root in the application.
 - Never commit real database passwords.
-- The config.yaml file and database logs are excluded using .gitignore.
+- The config/config.yaml file and database logs are excluded using .gitignore.
 
 ## Note
 
-Run the initialization script only once on a new database to avoid duplicate test data.
+The initialization script can be run multiple times without duplicating test data.
+WARNING: Running the script deletes all existing expenses and recreates the database.
+Back up your data before running the script.

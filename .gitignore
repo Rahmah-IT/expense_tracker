@@ -1,5 +1,5 @@
 __pycache__/
 expenses.csv
-config.yaml
+config/config.yaml
 .venv/
 database/logs/

@@ -6,7 +6,16 @@ set -o pipefail
 cd "$(dirname "$0")"
 
 mkdir -p logs
+echo "WARNING: This will delete all existing expenses."
+read -r -p "Continue? (yes/no): " answer
+if [ "$answer" != "yes" ]; then
+    exit 0
+fi
+echo "Dropping database..."
+mysql -u root -p < db_version_1/drop_database.sql 2>&1 | tee logs/drop_database.log
 
+echo "Dropping user..."
+mysql -u root -p < db_version_1/drop_user.sql 2>&1 | tee logs/drop_user.log
 echo "Creating database..."
 mysql -u root -p < db_version_1/create_database.sql 2>&1 | tee logs/create_database.log
 
